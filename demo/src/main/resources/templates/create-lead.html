@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title>Create Lead</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(to right, #43cea2, #185a9d);
+        margin: 0;
+        padding: 0;
+    }
+
+    h2 {
+        text-align: center;
+        color: white;
+        margin-top: 30px;
+    }
+
+    form {
+        width: 400px;
+        margin: 30px auto;
+        padding: 25px;
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+        border-color: #185a9d;
+        box-shadow: 0 0 5px rgba(24,90,157,0.5);
+    }
+
+    textarea {
+        resize: none;
+        height: 60px;
+    }
+
+    div[th\\:errors] {
+        color: red;
+        font-size: 12px;
+    }
+
+    button {
+        width: 100%;
+        margin-top: 15px;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        background-color: #185a9d;
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background-color: #43cea2;
+        transform: scale(1.03);
+    }
+</style>
+
+</head>
+<body>
+
+<h2>Create Lead</h2>
+
+<form th:action="@{/save-lead}" th:object="${lead}" method="post">
+
+    <label>First Name:</label>
+    <input type="text" th:field="*{firstName}" />
+    <div th:if="${#fields.hasErrors('firstName')}" th:errors="*{firstName}"></div>
+
+    <label>Middle Name:</label>
+    <input type="text" th:field="*{middleName}" />
+    <div th:if="${#fields.hasErrors('middleName')}" th:errors="*{middleName}"></div>
+
+    <label>Last Name:</label>
+    <input type="text" th:field="*{lastName}" />
+    <div th:if="${#fields.hasErrors('lastName')}" th:errors="*{lastName}"></div>
+
+    <label>Email:</label>
+    <input type="email" th:field="*{email}" />
+    <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></div>
+
+    <label>Mobile Number:</label>
+    <input type="text" th:field="*{mobileNumber}" />
+    <div th:if="${#fields.hasErrors('mobileNumber')}" th:errors="*{mobileNumber}"></div>
+
+    <label>Address:</label>
+    <textarea th:field="*{address}"></textarea>
+    <div th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></div>
+
+    <button type="submit">Save Lead</button>
+
+</form>
+
+<script th:if="${param.success}">
+    alert("Lead created successfully!");
+</script>
+
+</body>
+</html>

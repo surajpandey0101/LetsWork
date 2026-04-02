@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Send Invoice</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #0f2027, #2c5364);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+        }
+
+        form {
+            width: 400px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #2c5364;
+            box-shadow: 0 0 5px rgba(44,83,100,0.5);
+        }
+
+        span {
+            color: red;
+            font-size: 12px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background-color: #2c5364;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0f2027;
+            transform: scale(1.03);
+        }
+
+        p {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Create Invoice</h2>
+
+<form th:action="@{/send-invoice}" th:object="${invoice}" method="post">
+
+    <!-- Customer Name -->
+    <label>Customer Name:</label>
+    <input type="text"
+           th:field="*{customerName}"
+           required
+           minlength="3"
+           maxlength="50" />
+    
+    <span th:if="${#fields.hasErrors('customerName')}"
+          th:errors="*{customerName}">
+    </span>
+    <br><br>
+
+    <!-- Mobile -->
+    <label>Mobile:</label>
+    <input type="text"
+           th:field="*{mobile}"
+           required
+           pattern="[6-9]{1}[0-9]{9}"
+           title="Enter valid 10-digit mobile number starting with 6-9" />
+    
+    <span th:if="${#fields.hasErrors('mobile')}"
+          th:errors="*{mobile}">
+    </span>
+    <br><br>
+
+    <!-- Amount -->
+    <label>Amount:</label>
+    <input type="number"
+           th:field="*{amount}"
+           required
+           min="1"
+           max="1000000"
+           step="0.01" />
+    
+    <span th:if="${#fields.hasErrors('amount')}"
+          th:errors="*{amount}">
+    </span>
+    <br><br>
+
+    <button type="submit">Generate Invoice</button>
+
+</form>
+
+<p th:if="${param.success}" style="color:lightgreen;">
+    Invoice Created Successfully!
+</p>
+
+</body>
+</html>

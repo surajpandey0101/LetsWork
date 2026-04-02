@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Sales Head</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #5f2c82, #49a09d);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        h2 {
+            color: white;
+            margin-top: 40px;
+            font-size: 32px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            width: 220px;
+            padding: 12px;
+            margin: 12px;
+            border: none;
+            border-radius: 8px;
+            background-color: white;
+            color: #2c3e50;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            background-color: #d3a4ff;
+            transform: scale(1.05);
+        }
+
+        body > a {
+            display: inline-block;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Sales Head</h2>
+
+<a th:href="@{/view-leads}">
+    <button>View Lead</button>
+</a>
+
+<a th:href="@{/view-opportunities}">
+    <button>View Opportunity</button>
+</a>
+
+<a th:href="@{/view-invoices}">
+    <button>View Invoice</button>
+</a>
+
+</body>
+</html>

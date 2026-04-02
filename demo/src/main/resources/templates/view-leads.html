@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Leads</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #dfe9f3, #ffffff);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+            color: #2c3e50;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f2f8ff;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>All Leads</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>First Name</th>
+        <th>Middle Name</th>
+        <th>Last Name</th>
+        <th>Email</th>
+        <th>Mobile</th>
+        <th>Address</th>
+    </tr>
+
+    <tr th:each="lead : ${leads}">
+        <td th:text="${lead.id}"></td>
+        <td th:text="${lead.firstName}"></td>
+        <td th:text="${lead.middleName}"></td>
+        <td th:text="${lead.lastName}"></td>
+        <td th:text="${lead.email}"></td>
+        <td th:text="${lead.mobileNumber}"></td>
+        <td th:text="${lead.address}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

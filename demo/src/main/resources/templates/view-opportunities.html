@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>View Opportunities</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #fdfbfb, #ebedee);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            margin-top: 30px;
+            color: #34495e;
+        }
+
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th {
+            background-color: #6c5ce7;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+
+        td {
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background-color: #f4f1ff;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>All Opportunities</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Source</th>
+        <th>Status</th>
+        <th>Assigned To</th>
+    </tr>
+
+    <tr th:each="opp : ${opps}">
+        <td th:text="${opp.id}"></td>
+        <td th:text="${opp.source}"></td>
+        <td th:text="${opp.status}"></td>
+        <td th:text="${opp.assignedTo}"></td>
+    </tr>
+
+</table>
+
+</body>
+</html>

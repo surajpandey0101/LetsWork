@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Opportunity</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff9966, #ff5e62);
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+        }
+
+        form {
+            width: 400px;
+            margin: 30px auto;
+            padding: 25px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #ff5e62;
+            box-shadow: 0 0 5px rgba(255,94,98,0.5);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background-color: #ff5e62;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff9966;
+            transform: scale(1.03);
+        }
+
+        p {
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+
+</head>
+<body>
+
+<h2>Create Opportunity</h2>
+
+<p th:if="${param.success}" style="color:green;">
+    Opportunity Saved Successfully!
+</p>
+
+<form th:action="@{/save-opportunity}" th:object="${opportunity}" method="post">
+
+    <label>Source:</label>
+    <input type="text" th:field="*{source}" /><br><br>
+
+    <label>Status:</label>
+    <select th:field="*{status}">
+        <option value="OPEN">OPEN</option>
+        <option value="WON">WON</option>
+        <option value="LOST">LOST</option>
+    </select><br><br>
+
+    <label>Assigned To:</label>
+    <input type="text" th:field="*{assignedTo}" /><br><br>
+
+    <button type="submit">Save Opportunity</button>
+
+</form>
+
+</body>
+</html>
